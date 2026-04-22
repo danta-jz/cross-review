@@ -1,0 +1,45 @@
+{
+  "current_model": "claude",
+  "default_mode": "quick",
+  "reviewer_priority": ["gpt", "deepseek", "glm", "gemini", "qwen", "kimi", "minimax", "claude"],
+  "models": {
+    "gpt": {
+      "api_key": "sk-your-openai-key",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-5.4"
+    },
+    "claude": {
+      "api_key": "sk-ant-your-anthropic-key",
+      "model": "claude-sonnet-4-20250514"
+    },
+    "gemini": {
+      "api_key": "AIza-your-google-key",
+      "model": "gemini-2.5-pro"
+    },
+    "deepseek": {
+      "api_key": "sk-your-deepseek-key",
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-chat"
+    },
+    "glm": {
+      "api_key": "your-zhipu-key",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "model": "glm-5.1"
+    },
+    "qwen": {
+      "api_key": "sk-your-qwen-key",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen-max"
+    },
+    "kimi": {
+      "api_key": "sk-your-kimi-key",
+      "base_url": "https://api.moonshot.cn/v1",
+      "model": "kimi-k2.6"
+    },
+    "minimax": {
+      "api_key": "your-minimax-key",
+      "base_url": "https://api.minimax.chat/v1",
+      "model": "MiniMax-M2.7"
+    }
+  }
+}

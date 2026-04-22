@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+
+      - name: Validate Python scripts
+        run: |
+          python -m py_compile cross-review/scripts/reviewer.py
+          python -m py_compile cross-review/scripts/setup.py
+          echo "All scripts compile successfully"
+
+      - name: Validate config example
+        run: |
+          python -c "import json; json.load(open('examples/config.example.json'))"
+          echo "Config example is valid JSON"
+
+      - name: Check required files exist
+        run: |
+          test -f cross-review/SKILL.md
+          test -f cross-review/scripts/reviewer.py
+          test -f cross-review/scripts/setup.py
+          test -f cross-review/references/perspectives.md
+          test -f cross-review/modes/quick-review.md
+          test -f cross-review/modes/full-debate.md
+          test -f cross-review/modes/solo-review.md
+          echo "All required files present"
